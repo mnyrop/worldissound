@@ -1,4 +1,4 @@
-export const drawnItems = [
+export const items = [
 	{
 		label: 'I want to go to Morrow',
 		audio:

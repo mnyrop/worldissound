@@ -54,8 +54,12 @@
 		>
 			×
 		</button>
-		<div class="relative z-10 ml-[12%] flex h-full w-[84%] flex-col justify-between px-[4%] pt-[7%] pb-[6%]">
-			<h2 class="max-w-[80%] font-mono text-lg font-bold tracking-wide text-stone-900 hover:underline">
+		<div
+			class="relative z-10 ml-[12%] flex h-full w-[84%] flex-col justify-between px-[4%] pt-[7%] pb-[6%]"
+		>
+			<h2
+				class="max-w-[80%] font-mono text-lg font-bold tracking-wide text-stone-900 hover:underline"
+			>
 				<a href={item.src} target="_blank" rel="noreferrer">{item.label}</a>
 			</h2>
 			<div class="space-y-3 rounded p-3 backdrop-blur-[1px]">

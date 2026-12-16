@@ -1,5 +1,5 @@
 <script>
-	import DrawnScene from '$lib/components/DrawnScene.svelte';
+	import Scene from '$lib/components/Scene.svelte';
 </script>
 
-<DrawnScene />
+<Scene />

@@ -1,9 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
-	import DrawnGrid from '$lib/components/DrawnGrid.svelte';
-	import DrawnItemOverlay from '$lib/components/DrawnItemOverlay.svelte';
-	import { drawnItems } from '$lib/data/drawnItems';
+	import DrawerGrid from '$lib/components/DrawerGrid.svelte';
+	import CatalogCard from '$lib/components/CatalogCard.svelte';
+	import { items } from '$lib/data/items';
 	import { getCoverStage } from '$lib/utils/coverStage';
 
 	let viewportEl = $state();
@@ -15,7 +15,7 @@
 	let playingBySrc = $state({});
 	let audioMetricsBySrc = $state({});
 	const audioIdBySrc = Object.fromEntries(
-		drawnItems.map((item, index) => [item.audio, `drawn-audio-${index}`])
+		items.map((item, index) => [item.audio, `audio-${index}`])
 	);
 
 	const stage = $derived(
@@ -161,8 +161,8 @@
 				style="display: block; width: 100%; height: 100%; user-select: none;"
 			/>
 
-			<DrawnGrid
-				items={drawnItems}
+			<DrawerGrid
+				{items}
 				onSelect={handleItemSelect}
 				{playingBySrc}
 				activeAudio={activeItem?.audio ?? null}
@@ -170,7 +170,7 @@
 		</div>
 
 		{#if activeItem}
-			<DrawnItemOverlay
+			<CatalogCard
 				item={activeItem}
 				onClose={closeOverlay}
 				isPlaying={isActiveItemPlaying}
@@ -185,7 +185,7 @@
 			/>
 		{/if}
 
-		{#each drawnItems as item (item.audio)}
+		{#each items as item (item.audio)}
 			<audio
 				id={audioIdBySrc[item.audio]}
 				src={item.audio}
