@@ -7,7 +7,7 @@
 		isPlaying = false,
 		labelWord = '',
 		zIndex = 0,
-		onSelect = () => {}
+		onTogglePlayback = () => {}
 	} = $props();
 </script>
 
@@ -19,7 +19,7 @@
 	} ${isPlaying ? 'bg-orange-100' : 'bg-orange-50'}`}
 	aria-label={item.label}
 	onclick={() => {
-		onSelect(item);
+		onTogglePlayback(item);
 	}}
 >
 	<span

@@ -10,7 +10,8 @@
 		labelWord = '',
 		cardTitle = '',
 		rowZBase = 0,
-		onSelect = () => {}
+		onSelect = () => {},
+		onTogglePlayback = () => {}
 	} = $props();
 </script>
 
@@ -24,7 +25,7 @@
 		class="pointer-events-none absolute top-0 right-0 bottom-2.5 left-0 rounded-md bg-gray-500"
 	></div>
 
-	<DrawerCard {cardTitle} {isPlaying} {isOpen} zIndex={rowZBase + 1} />
+	<DrawerCard {item} {cardTitle} {isPlaying} {isOpen} zIndex={rowZBase + 1} {onSelect} />
 
-	<DrawerFront {item} {isOpen} {isPlaying} {labelWord} zIndex={rowZBase + 3} {onSelect} />
+	<DrawerFront {item} {isOpen} {isPlaying} {labelWord} zIndex={rowZBase + 3} {onTogglePlayback} />
 </div>

@@ -1,13 +1,24 @@
 <script>
-	let { cardTitle = '', isPlaying = false, isOpen = false, zIndex = 0 } = $props();
+	let {
+		item,
+		cardTitle = '',
+		isPlaying = false,
+		isOpen = false,
+		zIndex = 0,
+		onSelect = () => {}
+	} = $props();
 </script>
 
-<div
-	aria-hidden="true"
+<button
+	type="button"
 	style={`z-index: ${zIndex};`}
-	class={`card-layer pointer-events-none absolute -top-1 right-0 left-0 mx-auto aspect-362/218 w-[90%] rounded-sm transition-transform duration-600 ease-in-out ${
+	class={`card-layer absolute -top-1 right-0 left-0 mx-auto aspect-362/218 w-[90%] cursor-pointer rounded-sm transition-transform duration-600 ease-in-out ${
 		!isPlaying ? 'group-hover:-translate-y-5.5' : ''
 	} ${isOpen && !isPlaying ? '-translate-y-5.5' : ''} ${isPlaying ? 'card-playing' : ''}`}
+	aria-label={`Open details for ${item.label}`}
+	onclick={() => {
+		onSelect(item);
+	}}
 >
 	<div class="relative h-full w-full overflow-hidden rounded-sm bg-[#f3e6cf]">
 		<div
@@ -21,7 +32,7 @@
 			</span>
 		</div>
 	</div>
-</div>
+</button>
 
 <style>
 	.card-layer {

@@ -2,7 +2,14 @@
 	import { onMount } from 'svelte';
 	import DrawerRow from '$lib/components/DrawerRow.svelte';
 
-	let { items = [], onSelect = () => {}, playingBySrc = {}, activeAudio = null } = $props();
+	let {
+		items = [],
+		onSelect = () => {},
+		onTogglePlayback = () => {},
+		openedBySrc = {},
+		playingBySrc = {},
+		activeAudio = null
+	} = $props();
 
 	const drawerAspectRatio = 1482 / 902;
 	const rowTopClearancePx = 14;
@@ -215,9 +222,11 @@
 					{rowIndex}
 					{rowStart}
 					{columns}
+					{openedBySrc}
 					{playingBySrc}
 					{activeAudio}
 					{onSelect}
+					{onTogglePlayback}
 					{abbreviateTitle}
 					{numberToWord}
 				/>

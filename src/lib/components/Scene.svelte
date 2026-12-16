@@ -12,6 +12,7 @@
 	let imageNaturalWidth = $state(1);
 	let imageNaturalHeight = $state(1);
 	let activeItem = $state(null);
+	let openedBySrc = $state({});
 	let playingBySrc = $state({});
 	let audioMetricsBySrc = $state({});
 	const audioIdBySrc = Object.fromEntries(
@@ -40,6 +41,10 @@
 	}
 
 	function handleItemSelect(item) {
+		openedBySrc = {
+			...openedBySrc,
+			[item.audio]: true
+		};
 		activeItem = item;
 	}
 
@@ -164,6 +169,8 @@
 			<DrawerGrid
 				{items}
 				onSelect={handleItemSelect}
+				onTogglePlayback={toggleItemPlayback}
+				{openedBySrc}
 				{playingBySrc}
 				activeAudio={activeItem?.audio ?? null}
 			/>
