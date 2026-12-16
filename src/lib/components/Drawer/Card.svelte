@@ -12,9 +12,11 @@
 <button
 	type="button"
 	style={`z-index: ${zIndex};`}
-	class={`card-layer absolute -top-1 right-0 left-0 mx-auto aspect-362/218 w-[90%] cursor-pointer rounded-sm transition-transform duration-600 ease-in-out ${
-		!isPlaying ? 'group-hover:-translate-y-5.5' : ''
-	} ${isOpen && !isPlaying ? '-translate-y-5.5' : ''} ${isPlaying ? 'card-playing' : ''}`}
+	class={`card-layer peer absolute -top-1 right-0 left-0 mx-auto aspect-362/218 w-[90%] cursor-pointer rounded-sm transition-transform duration-600 ease-in-out ${
+		!isPlaying
+			? 'group-hover:-translate-y-5.5 hover:-translate-y-5.5 focus-visible:-translate-y-5.5'
+			: ''
+	} ${isOpen && !isPlaying ? '-translate-y-4.5' : ''} ${isPlaying ? 'card-playing' : ''}`}
 	aria-label={`Open details for ${item.label}`}
 	onclick={() => {
 		onSelect(item);
@@ -40,10 +42,11 @@
 	}
 
 	.card-playing {
-		transform: translateY(-1.45rem) rotate(4deg);
+		transform: translateY(-1.2rem) rotate(4deg);
 	}
 
-	:global(.group:hover) .card-playing {
+	.card-layer:hover.card-playing,
+	.card-layer:focus-visible.card-playing {
 		transform: translateY(-1.375rem) rotate(0deg);
 	}
 </style>

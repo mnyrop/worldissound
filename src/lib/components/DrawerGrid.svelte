@@ -6,8 +6,10 @@
 		items = [],
 		onSelect = () => {},
 		onTogglePlayback = () => {},
+		onVolumeChange = () => {},
 		openedBySrc = {},
 		playingBySrc = {},
+		audioMetricsBySrc = {},
 		activeAudio = null
 	} = $props();
 
@@ -20,7 +22,7 @@
 	let columns = $state(2);
 	let rowsPerView = $state(3);
 	let viewportHeight = $state(0);
-	let rowGapPx = $state(16);
+	let rowGapPx = $state(20);
 	let rowStart = $state(0);
 	let layoutRafId = 0;
 	let lastStepAt = 0;
@@ -142,7 +144,7 @@
 
 		columns = window.innerWidth >= 640 ? 3 : 2;
 		const targetRows = window.innerWidth >= 640 ? 4 : 3;
-		rowGapPx = window.innerWidth >= 768 ? 24 : 16;
+		rowGapPx = window.innerWidth >= 768 ? 28 : 20;
 
 		const cardWidth = (containerEl.clientWidth - rowGapPx * (columns - 1)) / columns;
 		const cardHeight = cardWidth / drawerAspectRatio;
@@ -213,7 +215,7 @@
 	>
 		<!-- Grid wrapper -->
 		<div
-			class="box-border flex flex-col gap-4 overflow-visible md:gap-6"
+			class="box-border flex flex-col gap-7 overflow-visible md:gap-9"
 			style={`height: ${viewportHeight}px; max-height: 100%; padding-top: ${rowTopClearancePx}px; padding-bottom: ${rowBottomClearancePx}px;`}
 		>
 			{#each visibleRows as row, rowIndex (`row-${rowStart + rowIndex}`)}
@@ -224,9 +226,11 @@
 					{columns}
 					{openedBySrc}
 					{playingBySrc}
+					{audioMetricsBySrc}
 					{activeAudio}
 					{onSelect}
 					{onTogglePlayback}
+					{onVolumeChange}
 					{abbreviateTitle}
 					{numberToWord}
 				/>

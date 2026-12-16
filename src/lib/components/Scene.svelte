@@ -6,6 +6,8 @@
 	import { items } from '$lib/data/items';
 	import { getCoverStage } from '$lib/utils/coverStage';
 
+	const defaultVolume = 0.5;
+
 	let viewportEl = $state();
 	let viewportWidth = $state(0);
 	let viewportHeight = $state(0);
@@ -65,7 +67,7 @@
 			[src]: {
 				currentTime: 0,
 				duration: 0,
-				volume: 1,
+				volume: defaultVolume,
 				playbackRate: 1,
 				...(audioMetricsBySrc[src] ?? {}),
 				...nextMetrics
@@ -109,11 +111,22 @@
 	}
 
 	function setActiveItemVolume(volume) {
-		if (!activeItem) return;
-		const audioEl = getAudioElement(activeItem);
+		setItemVolume(activeItem, volume);
+	}
+
+	function setItemVolume(item, volume) {
+		if (!item) return;
+		const audioEl = getAudioElement(item);
 		if (!audioEl) return;
 
 		audioEl.volume = Math.min(1, Math.max(0, volume));
+
+		if (!playingBySrc[item.audio] && audioEl.paused) {
+			audioEl.play().catch((error) => {
+				console.error('Failed to start audio playback after volume change.', { item, error });
+				setPlayingState(item.audio, false);
+			});
+		}
 	}
 
 	function setActiveItemPlaybackRate(rate) {
@@ -130,10 +143,10 @@
 			? (audioMetricsBySrc[activeItem.audio] ?? {
 					currentTime: 0,
 					duration: 0,
-					volume: 1,
+					volume: defaultVolume,
 					playbackRate: 1
 				})
-			: { currentTime: 0, duration: 0, volume: 1, playbackRate: 1 }
+			: { currentTime: 0, duration: 0, volume: defaultVolume, playbackRate: 1 }
 	);
 
 	onMount(() => {
@@ -170,8 +183,10 @@
 				{items}
 				onSelect={handleItemSelect}
 				onTogglePlayback={toggleItemPlayback}
+				onVolumeChange={setItemVolume}
 				{openedBySrc}
 				{playingBySrc}
+				{audioMetricsBySrc}
 				activeAudio={activeItem?.audio ?? null}
 			/>
 		</div>
@@ -208,6 +223,11 @@
 				}}
 				onloadedmetadata={(event) => {
 					const audioEl = event.currentTarget;
+					const existingVolume = audioMetricsBySrc[item.audio]?.volume;
+					const normalizedVolume = Number.isFinite(existingVolume)
+						? Math.min(1, Math.max(0, existingVolume))
+						: defaultVolume;
+					audioEl.volume = normalizedVolume;
 					setAudioMetrics(item.audio, {
 						duration: Number.isFinite(audioEl.duration) ? audioEl.duration : 0,
 						currentTime: audioEl.currentTime || 0,

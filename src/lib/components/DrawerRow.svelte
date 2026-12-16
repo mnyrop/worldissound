@@ -8,9 +8,11 @@
 		columns = 2,
 		openedBySrc = {},
 		playingBySrc = {},
+		audioMetricsBySrc = {},
 		activeAudio = null,
 		onSelect = () => {},
 		onTogglePlayback = () => {},
+		onVolumeChange = () => {},
 		abbreviateTitle = () => '',
 		numberToWord = () => ''
 	} = $props();
@@ -24,6 +26,7 @@
 			{@const isPlaying = Boolean(playingBySrc[item.audio])}
 			{@const hasOpenedCatalogCard = Boolean(openedBySrc[item.audio])}
 			{@const isOpen = activeAudio === item.audio || isPlaying}
+			{@const volume = audioMetricsBySrc[item.audio]?.volume ?? 0.5}
 			{@const drawerNumber = (rowStart + rowIndex) * columns + columnIndex + 1}
 			{@const onewordLabel = item.oneword?.trim?.() ?? ''}
 			{@const labelWord = onewordLabel || numberToWord(drawerNumber)}
@@ -35,9 +38,11 @@
 				{isOpen}
 				{labelWord}
 				{cardTitle}
+				{volume}
 				{rowZBase}
 				{onSelect}
 				{onTogglePlayback}
+				{onVolumeChange}
 			/>
 		{/each}
 	</div>

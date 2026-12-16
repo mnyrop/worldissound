@@ -1,10 +1,17 @@
 <script>
-	let { zIndex = 0 } = $props();
+	let { zIndex = 0, volume = 0.5 } = $props();
+	const clampedVolume = $derived(Math.min(1, Math.max(0, volume)));
 </script>
 
 <div
 	aria-hidden="true"
-	style={`z-index: ${zIndex};`}
+	style={`z-index: ${zIndex}; --reverb-opacity-start: ${0.08 + clampedVolume * 0.72}; --reverb-scale-start: ${
+		0.9 + clampedVolume * 0.08
+	}; --reverb-scale-end: ${1.08 + clampedVolume * 0.32}; --reverb-rise: ${
+		10 + clampedVolume * 16
+	}px; --reverb-duration: ${1.9 - clampedVolume * 0.8}s; --reverb-stroke: ${
+		1 + clampedVolume * 1.5
+	}px;`}
 	class="reverb-layer pointer-events-none absolute top-0 right-0 left-0 h-0"
 >
 	<span class="reverb-wave reverb-wave-1"></span>
@@ -20,11 +27,11 @@
 		width: 56%;
 		height: 20px;
 		border-radius: 999px 999px 0 0;
-		border: 2px solid gray;
+		border: var(--reverb-stroke) solid gray;
 		border-bottom: 0;
 		opacity: 0;
-		transform: translate(-50%, 0) scale(0.96);
-		animation: reverb-pulse 1.5s ease-out infinite;
+		transform: translate(-50%, 0) scale(var(--reverb-scale-start));
+		animation: reverb-pulse var(--reverb-duration) ease-out infinite;
 	}
 
 	.reverb-wave-2 {
@@ -37,13 +44,13 @@
 
 	@keyframes reverb-pulse {
 		0% {
-			opacity: 0.55;
-			transform: translate(-50%, 0) scale(0.96);
+			opacity: var(--reverb-opacity-start);
+			transform: translate(-50%, 0) scale(var(--reverb-scale-start));
 		}
 
 		100% {
 			opacity: 0;
-			transform: translate(-50%, -18px) scale(1.28);
+			transform: translate(-50%, calc(-1 * var(--reverb-rise))) scale(var(--reverb-scale-end));
 		}
 	}
 </style>
