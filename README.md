@@ -40,3 +40,11 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+
+## Sharing a mix
+
+The app now stores the current mix in query parameters (playing tracks, volumes, and timestamps).
+
+- Use the **Share mix** button in the top-right corner to open a share overlay with mix details and a copy-to-clipboard action.
+- Shared links use a `sharedMix` query parameter and show a **Play mix** overlay on first load.
+- Opening that URL restores the mix state in the grid view.
