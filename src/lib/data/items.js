@@ -1,39 +1,42 @@
 export const items = [
 	{
-		label: 'I want to go to Morrow',
+		label: 'Sirba Clasica - Roumanian Dance',
 		audio:
-			'https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_12_01_b12_11:dlc_victor_12_01_b12_11/full/full/0/full/default.mp3',
-		src: 'https://www.loc.gov/item/jukebox-1016/',
-		oneword: ''
+			'https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_67991_01_b18201_02:ucsb_victor_67991_01_b18201_02/full/full/0/full/default.mp3',
+		src: 'https://www.loc.gov/item/jukebox-19021/',
+		oneword: 'dance'
 	},
 	{
 		label: 'Unidentified commercial recording of Russian choral music',
 		audio:
-			'https://tile.loc.gov/storage-services/service/afc/afc1991023/afc1991023_afs23872/afc1991023_afs23872_02.mp3',
+			'https://tile.loc.gov/streaming-services/iiif/service:afc:afc1991023:afc1991023_afs23872:afc1991023_afs23872_02/full/full/0/56,220/default.mp3',
 		src: 'https://www.loc.gov/item/afc1991023_afs23872/'
 	},
 	{
-		label: 'Weekend festival, Holy Ghost Society Park, Lowell, Massachusetts, part 2',
+		label: 'Simpatía',
+		oneword: 'friend',
 		audio:
-			'https://tile.loc.gov/storage-services/service/afc/afc1987042/afc1987042_tr_r025/afc1987042_tr_r025_01.mp3',
-		src: 'https://www.loc.gov/item/afc1987042_tr_r025/'
+			'https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:jvm_victor_72691_01_g1840_01:jvm_victor_72691_01_g1840_01/full/full/0/full/default.mp3',
+		src: 'https://www.loc.gov/item/jukebox-202039/'
 	},
 	{
-		label:
-			'Conversation between John Stone and Sidney Robertson Cowell about making sound recordings',
-		audio: 'https://tile.loc.gov/storage-services/media/afc/afc1940001/afc1940001_a3358b2.mp3',
-		src: 'https://www.loc.gov/item/2017702047/'
+		label: 'Star of the Sea',
+		oneword: 'sleep',
+		audio: 'https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_18769_01_b21249_03:dlc_victor_18769_01_b21249_03/full/full/0/90,112/default.mp3',
+		src: 'https://www.loc.gov/item/jukebox-27221/'
 	},
 	{
-		label: 'The Green fields of Virginia',
-		audio: 'https://tile.loc.gov/storage-services/media/afc/afc1940001/afc1940001_a4201a2.mp3',
-		src: 'https://www.loc.gov/item/2017701436/'
+		label: 'Dance of the Songbirds',
+		oneword: 'chirp',
+		audio: 'https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_17521_01_b14163_02:dlc_victor_17521_01_b14163_02/full/full/0/full/default.mp3',
+		src: 'https://www.loc.gov/item/jukebox-134115/'
 	},
 	{
-		label: 'Passamaquoddy story of Glooscap and the animals, part 2',
+		label: 'Pale Blue Dot',
+		oneword: 'space',
 		audio:
-			'https://tile.loc.gov/storage-services/service/afc/afc1972003/afc1972003_sr31/afc1972003_sr31_2031769_4_1.mp3',
-		src: 'https://www.loc.gov/item/2015655580/'
+			'https://tile.loc.gov/streaming-services/iiif/media:ls:sagan:1958124-3-1/full/full/0/full/default.mp3',
+		src: 'https://www.loc.gov/item/cosmos000110/'
 	},
 	{
 		label: 'Field Hollers',
