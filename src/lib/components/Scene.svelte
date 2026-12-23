@@ -2,8 +2,9 @@
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import DrawerGrid from '$lib/components/DrawerGrid.svelte';
-	import CatalogCard from '$lib/components/CatalogCard.svelte';
+	import CatalogCardOverlay from '$lib/components/CatalogCardOverlay.svelte';
 	import ShareMixOverlay from '$lib/components/ShareMixOverlay.svelte';
+	import HelpOverlay from '$lib/components/HelpOverlay.svelte';
 	import { items } from '$lib/data/items';
 	import { getCoverStage } from '$lib/utils/coverStage';
 
@@ -29,6 +30,7 @@
 	let loadedFromSharedMix = $state(false);
 	let showPlayMixOverlay = $state(false);
 	let showShareMixOverlay = $state(false);
+	let showHelpOverlay = $state(false);
 	let shareUrl = $state('');
 	let shareTrackCount = $state(0);
 	let sharePlayingTrackCount = $state(0);
@@ -411,6 +413,19 @@
 		showShareMixOverlay = false;
 	}
 
+	function openHelpOverlay() {
+		showHelpOverlay = true;
+	}
+
+	function closeHelpOverlay() {
+		showHelpOverlay = false;
+	}
+
+	function resetScene() {
+		if (typeof window === 'undefined') return;
+		window.location.assign(window.location.pathname);
+	}
+
 	async function handlePlayMixOverlay() {
 		showPlayMixOverlay = false;
 		await tryResumeQueuedPlayback();
@@ -505,14 +520,76 @@
 			/>
 		{/if}
 
-		<div class="pointer-events-none absolute top-3 right-3 z-40">
+		{#if showHelpOverlay}
+			<HelpOverlay onClose={closeHelpOverlay} />
+		{/if}
+		<div class="absolute top-3 left-3 z-40">
+			<h1 class="text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl">
+				<!-- <a href="/"> -->
+				The World is Sound
+				<!-- </a> -->
+			</h1>
+		</div>
+
+		<div class="pointer-events-none absolute top-3 right-3 z-40 flex flex-col gap-3">
 			<button
 				type="button"
-				class="pointer-events-auto cursor-pointer rounded border border-stone-700/70 bg-stone-200/75 px-3 py-1 text-xs font-medium text-stone-900 backdrop-blur-[1px] transition-colors hover:bg-stone-100"
-				aria-label="Open share mix overlay"
+				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				aria-label="Open 'share your sounds!' panel"
 				onclick={handleShareMix}
 			>
-				Share your sounds!
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10"
+					aria-hidden="true"
+				>
+					<circle cx="18" cy="5" r="3" />
+					<circle cx="6" cy="12" r="3" />
+					<circle cx="18" cy="19" r="3" />
+					<path d="m8.7 10.7 6.6-3.4M8.7 13.3l6.6 3.4" />
+				</svg>
+			</button>
+
+			<button
+				type="button"
+				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				aria-label="Reset scene"
+				onclick={resetScene}
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-6 w-6 md:h-8 md:w-8 lg:h-10 lg:w-10"
+					aria-hidden="true"
+				>
+					<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" />
+					<path d="M3 3v5h5" />
+				</svg>
+			</button>
+
+			<button
+				type="button"
+				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				aria-label="Open help instructions"
+				onclick={openHelpOverlay}
+			>
+				<span
+					class="flex h-6 w-6 items-center justify-center md:h-8 md:w-8 lg:h-10 lg:w-10"
+					aria-hidden="true"
+				>
+					?
+				</span>
 			</button>
 		</div>
 
@@ -540,7 +617,7 @@
 		</div>
 
 		{#if activeItem}
-			<CatalogCard
+			<CatalogCardOverlay
 				item={activeItem}
 				onClose={closeOverlay}
 				isPlaying={isActiveItemPlaying}
