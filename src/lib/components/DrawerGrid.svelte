@@ -16,6 +16,9 @@
 	const drawerAspectRatio = 1482 / 902;
 	const rowTopClearancePx = 14;
 	const rowBottomClearancePx = 14;
+	const arrowSlotHeightPx = 48;
+	const topArrowGapPx = 6;
+	const bottomArrowGapPx = 14;
 	const rowStepDebounceMs = 180;
 
 	let containerEl = $state();
@@ -24,12 +27,15 @@
 	let viewportHeight = $state(0);
 	let rowGapPx = $state(20);
 	let rowStart = $state(0);
+	let reserveArrowSpace = $state(false);
 	let layoutRafId = 0;
 	let lastStepAt = 0;
 
 	const rows = $derived(chunkItems(items, columns));
 	const maxRowStart = $derived(Math.max(0, rows.length - rowsPerView));
 	const visibleRows = $derived(rows.slice(rowStart, rowStart + rowsPerView));
+	const hasRowsAbove = $derived(reserveArrowSpace && rowStart > 0);
+	const hasRowsBelow = $derived(reserveArrowSpace && rowStart < maxRowStart);
 
 	function chunkItems(sourceItems, chunkSize) {
 		const chunks = [];
@@ -102,6 +108,14 @@
 		rowStart = clampRowStart(rowStart + step);
 	}
 
+	function pageRowsDown() {
+		stepRows(1);
+	}
+
+	function pageRowsUp() {
+		stepRows(-1);
+	}
+
 	function handleWheel(event) {
 		event.preventDefault();
 
@@ -148,13 +162,28 @@
 
 		const cardWidth = (containerEl.clientWidth - rowGapPx * (columns - 1)) / columns;
 		const cardHeight = cardWidth / drawerAspectRatio;
-		const availableHeight = Math.max(
+		const rowStepHeight = cardHeight + rowGapPx;
+		const availableHeightWithoutArrows = Math.max(
 			0,
 			containerEl.clientHeight - rowTopClearancePx - rowBottomClearancePx
 		);
+		const fitRowsWithoutArrows = Math.max(
+			1,
+			Math.min(targetRows, Math.floor((availableHeightWithoutArrows + rowGapPx) / rowStepHeight))
+		);
+		const shouldReserveArrowSpace = rows.length > fitRowsWithoutArrows;
+		reserveArrowSpace = shouldReserveArrowSpace;
+
+		const reservedArrowHeightPx =
+			arrowSlotHeightPx * 2 + topArrowGapPx + bottomArrowGapPx;
+		const availableHeight = Math.max(
+			0,
+			availableHeightWithoutArrows -
+				(shouldReserveArrowSpace ? reservedArrowHeightPx : 0)
+		);
 		const fitRows = Math.max(
 			1,
-			Math.min(targetRows, Math.floor((availableHeight + rowGapPx) / (cardHeight + rowGapPx)))
+			Math.min(targetRows, Math.floor((availableHeight + rowGapPx) / rowStepHeight))
 		);
 
 		rowsPerView = fitRows;
@@ -213,6 +242,23 @@
 		style="bottom: 6%;"
 		onwheel={handleWheel}
 	>
+		{#if reserveArrowSpace}
+			<div
+				class="pointer-events-none flex items-end justify-center"
+				style={`height: ${arrowSlotHeightPx}px; margin-bottom: ${topArrowGapPx}px;`}
+			>
+				<button
+					type="button"
+					class={`drawer-more-button pointer-events-auto cursor-pointer text-4xl leading-none font-black md:text-5xl lg:text-6xl ${hasRowsAbove ? '' : 'pointer-events-none invisible'}`}
+					aria-label="Show drawers above"
+					disabled={!hasRowsAbove}
+					onclick={pageRowsUp}
+				>
+					⌃
+				</button>
+			</div>
+		{/if}
+
 		<!-- Grid wrapper -->
 		<div
 			class="box-border flex flex-col gap-7 overflow-visible md:gap-9"
@@ -236,5 +282,47 @@
 				/>
 			{/each}
 		</div>
+
+		{#if reserveArrowSpace}
+			<div
+				class="pointer-events-none flex items-start justify-center"
+				style={`height: ${arrowSlotHeightPx}px; margin-top: ${bottomArrowGapPx}px;`}
+			>
+				<button
+					type="button"
+					class={`drawer-more-button pointer-events-auto cursor-pointer text-4xl leading-none font-black md:text-5xl lg:text-6xl ${hasRowsBelow ? '' : 'pointer-events-none invisible'}`}
+					aria-label="Show more drawers below"
+					disabled={!hasRowsBelow}
+					onclick={pageRowsDown}
+				>
+					<span class="inline-block rotate-180">⌃</span>
+				</button>
+			</div>
+		{/if}
 	</div>
 </div>
+
+<style>
+	.drawer-more-button {
+		color: #111827;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+		transition: color 280ms ease-in-out 120ms;
+		animation: drawer-more-pulse 2200ms ease-in-out infinite;
+	}
+
+	.drawer-more-button:hover {
+		color: #9a3412;
+		animation: none;
+	}
+
+	@keyframes drawer-more-pulse {
+		0%,
+		100% {
+			color: #111827;
+		}
+
+		50% {
+			color: #9a3412;
+		}
+	}
+</style>

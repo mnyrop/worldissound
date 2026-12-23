@@ -47,5 +47,7 @@ The app now stores the current mix in query parameters (playing tracks, volumes,
 
 - Use the **Share mix** button in the top-right corner to open a share overlay with mix details and a copy-to-clipboard action.
 - Use the **?** button under reset to open the help overlay with quick usage instructions.
+- Use the **About** link below those controls to open the about overlay.
+- When additional drawer rows are offscreen, use the animated **⌃** controls at the top and bottom of the drawer area to move one row up or down.
 - Shared links use a `sharedMix` query parameter and show a **Play mix** overlay on first load.
 - Opening that URL restores the mix state in the grid view.

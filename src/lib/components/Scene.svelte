@@ -5,6 +5,7 @@
 	import CatalogCardOverlay from '$lib/components/CatalogCardOverlay.svelte';
 	import ShareMixOverlay from '$lib/components/ShareMixOverlay.svelte';
 	import HelpOverlay from '$lib/components/HelpOverlay.svelte';
+	import AboutOverlay from '$lib/components/AboutOverlay.svelte';
 	import { items } from '$lib/data/items';
 	import { getCoverStage } from '$lib/utils/coverStage';
 
@@ -31,6 +32,7 @@
 	let showPlayMixOverlay = $state(false);
 	let showShareMixOverlay = $state(false);
 	let showHelpOverlay = $state(false);
+	let showAboutOverlay = $state(false);
 	let shareUrl = $state('');
 	let shareTrackCount = $state(0);
 	let sharePlayingTrackCount = $state(0);
@@ -421,9 +423,57 @@
 		showHelpOverlay = false;
 	}
 
+	function openAboutOverlay() {
+		showAboutOverlay = true;
+	}
+
+	function closeAboutOverlay() {
+		showAboutOverlay = false;
+	}
+
 	function resetScene() {
 		if (typeof window === 'undefined') return;
-		window.location.assign(window.location.pathname);
+
+		clearTimeout(urlSyncTimeoutId);
+		clearTimeout(shareStatusTimeoutId);
+
+		for (const item of items) {
+			const audioEl = getAudioElement(item);
+
+			if (audioEl) {
+				audioEl.pause();
+				audioEl.currentTime = 0;
+				audioEl.volume = defaultVolume;
+				audioEl.playbackRate = 1;
+			}
+
+			setAudioMetrics(item.audio, {
+				currentTime: 0,
+				duration: Number.isFinite(audioEl?.duration) ? audioEl.duration : 0,
+				volume: defaultVolume,
+				playbackRate: 1
+			});
+		}
+
+		activeItem = null;
+		openedBySrc = {};
+		playingBySrc = {};
+		playbackResumeQueueBySrc = {};
+		loadedFromSharedMix = false;
+
+		showPlayMixOverlay = false;
+		showShareMixOverlay = false;
+		showHelpOverlay = false;
+		showAboutOverlay = false;
+
+		shareUrl = '';
+		shareTrackCount = 0;
+		sharePlayingTrackCount = 0;
+		shareStatus = 'idle';
+
+		const cleanUrl = new URL(window.location.href);
+		cleanUrl.search = '';
+		window.history.replaceState(null, '', `${cleanUrl.pathname}${cleanUrl.hash}`);
 	}
 
 	async function handlePlayMixOverlay() {
@@ -523,22 +573,25 @@
 		{#if showHelpOverlay}
 			<HelpOverlay onClose={closeHelpOverlay} />
 		{/if}
+
+		{#if showAboutOverlay}
+			<AboutOverlay onClose={closeAboutOverlay} />
+		{/if}
 		<div class="absolute top-3 left-3 z-40">
 			<h1 class="text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl">
-				<!-- <a href="/"> -->
 				The World is Sound
-				<!-- </a> -->
 			</h1>
 		</div>
 
 		<div class="pointer-events-none absolute top-3 right-3 z-40 flex flex-col gap-3">
 			<button
 				type="button"
-				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				class="scene-control-button pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
 				aria-label="Open 'share your sounds!' panel"
 				onclick={handleShareMix}
 			>
-				<svg
+				Share
+				<!-- <svg
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					fill="none"
@@ -553,16 +606,38 @@
 					<circle cx="6" cy="12" r="3" />
 					<circle cx="18" cy="19" r="3" />
 					<path d="m8.7 10.7 6.6-3.4M8.7 13.3l6.6 3.4" />
-				</svg>
+				</svg> -->
 			</button>
 
 			<button
 				type="button"
-				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				class="scene-control-button pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				aria-label="Open help instructions"
+				onclick={openHelpOverlay}
+			>
+				Help
+				<!-- <span
+					class="flex h-6 w-6 items-center justify-center md:h-8 md:w-8 lg:h-10 lg:w-10"
+					aria-hidden="true">?</span> -->
+			</button>
+
+			<button
+				type="button"
+				class="scene-control-button pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
+				aria-label="Open about overlay"
+				onclick={openAboutOverlay}
+			>
+				About
+			</button>
+
+			<button
+				type="button"
+				class="scene-control-button pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
 				aria-label="Reset scene"
 				onclick={resetScene}
 			>
-				<svg
+				Reset
+				<!-- <svg
 					xmlns="http://www.w3.org/2000/svg"
 					viewBox="0 0 24 24"
 					fill="none"
@@ -575,21 +650,7 @@
 				>
 					<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" />
 					<path d="M3 3v5h5" />
-				</svg>
-			</button>
-
-			<button
-				type="button"
-				class="pointer-events-auto cursor-pointer text-2xl font-semibold text-stone-700 drop-shadow-sm md:text-4xl lg:text-5xl"
-				aria-label="Open help instructions"
-				onclick={openHelpOverlay}
-			>
-				<span
-					class="flex h-6 w-6 items-center justify-center md:h-8 md:w-8 lg:h-10 lg:w-10"
-					aria-hidden="true"
-				>
-					?
-				</span>
+				</svg> -->
 			</button>
 		</div>
 
@@ -685,3 +746,13 @@
 		{/each}
 	</div>
 </div>
+
+<style>
+	.scene-control-button {
+		transition: color 280ms ease-in-out 120ms;
+	}
+
+	.scene-control-button:hover {
+		color: #9a3412;
+	}
+</style>
